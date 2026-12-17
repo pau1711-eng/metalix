@@ -14,8 +14,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Extract METALIX
-        run: unzip -q METALIX_v0.6_Siap_Build_APK.zip
+            - name: Extract METALIX v0.6.1
+        run: 
+          unzip -o METALIX_v0.6.1_Fixed_Project.zip -d .
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
