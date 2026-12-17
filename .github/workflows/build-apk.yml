@@ -15,10 +15,15 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Extract METALIX v0.6.1
+      - name: Extract METALIX project
         run: |
           unzip -o METALIX_v0.6.1_Fixed_Project.zip -d .
           ls -la
+
+      - name: Fix Classifier import
+        working-directory: METALIX_Hybrid_Android
+        run: |
+          sed -i '/^import com\.google\.android\.gms\.tasks\.Task$/d' app/src/main/java/com/metalix/app/Classifier.kt
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
@@ -36,5 +41,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: METALIX-v0.6.1-APK
+          name: METALIX-APK
           path: METALIX_Hybrid_Android/app/build/outputs/apk/debug/app-debug.apk
